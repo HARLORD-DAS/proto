@@ -41,7 +41,7 @@ export const SIMULATION_STAGES: StageDefinition[] = [
     shortTitle: 'Temperature Sensing',
     title: 'STAGE 3 – Temperature Sensing',
     description:
-      'Heat conducts across the strip interface to the Temperature Sensor sensor, producing a linear +10.0 mV/°C analog output proportional to temperature.',
+      'Heat conducts across the strip interface to the Temperature sensor, producing a linear +10.0 mV/°C analog output proportional to temperature.',
     startSec: 9.5,
     endSec: 14.5,
     reactionStatus: 'Thermal Plateau',
