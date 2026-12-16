@@ -35,7 +35,7 @@ export function drawOledCanvas(ctx: CanvasRenderingContext2D, state: OledDisplay
 
     ctx.fillStyle = '#64748B';
     ctx.font = '500 26px "JetBrains Mono", monospace';
-    ctx.fillText('NO CONTINUITY · LM35 STANDBY', 56, 285);
+    ctx.fillText('NO CONTINUITY · Temperature Sensor STANDBY', 56, 285);
     return;
   }
 
@@ -62,7 +62,7 @@ export function drawOledCanvas(ctx: CanvasRenderingContext2D, state: OledDisplay
     // Right readout
     ctx.fillStyle = '#F8FAFC';
     ctx.font = '700 50px "JetBrains Mono", monospace';
-    ctx.fillText(`LM35: ${state.snapshot.baselineTempC.toFixed(1)} °C`, 325, 195);
+    ctx.fillText(`Temperature Sensor: ${state.snapshot.baselineTempC.toFixed(1)} °C`, 325, 195);
 
     ctx.fillStyle = '#94A3B8';
     ctx.font = '500 28px "Inter", system-ui, sans-serif';
@@ -127,14 +127,14 @@ export function drawOledCanvas(ctx: CanvasRenderingContext2D, state: OledDisplay
   ctx.font = '700 58px "JetBrains Mono", monospace';
   ctx.fillText(`${snap.sensorTempC.toFixed(2)} °C`, 300, 195);
 
-  // Delta T and LM35 mV
+  // Delta T and Temperature Sensor mV
   ctx.fillStyle = '#FDBA74';
   ctx.font = '600 32px "JetBrains Mono", monospace';
   ctx.fillText(`ΔT: +${snap.deltaTempC.toFixed(2)} °C`, 300, 260);
 
   ctx.fillStyle = '#93C5FD';
   ctx.font = '500 28px "JetBrains Mono", monospace';
-  ctx.fillText(`LM35: ${snap.lm35Millivolts.toFixed(1)} mV`, 615, 260);
+  ctx.fillText(`Temperature Sensor: ${snap.lm35Millivolts.toFixed(1)} mV`, 615, 260);
 
   // Stage / Calibration honesty badge
   const isComplete = snap.stage === 5 && snap.progress > 0.96;

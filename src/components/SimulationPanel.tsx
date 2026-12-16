@@ -158,7 +158,7 @@ export const SimulationPanel: React.FC<SimulationPanelProps> = ({
 
       <div className="scientific-note">
         <strong>Calibration Notice:</strong> Values above represent simulated conceptual
-        temperature response only. LM35 measures temperature, not ethanol directly; no
+        temperature response only. Temperature Sensor measures temperature, not ethanol directly; no
         unvalidated BAC% is inferred.
       </div>
     </aside>

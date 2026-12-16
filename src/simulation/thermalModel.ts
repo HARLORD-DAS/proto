@@ -41,7 +41,7 @@ export const SIMULATION_STAGES: StageDefinition[] = [
     shortTitle: 'Temperature Sensing',
     title: 'STAGE 3 – Temperature Sensing',
     description:
-      'Heat conducts across the strip interface to the LM35 sensor, producing a linear +10.0 mV/°C analog output proportional to temperature.',
+      'Heat conducts across the strip interface to the Temperature Sensor sensor, producing a linear +10.0 mV/°C analog output proportional to temperature.',
     startSec: 9.5,
     endSec: 14.5,
     reactionStatus: 'Thermal Plateau',
@@ -52,7 +52,7 @@ export const SIMULATION_STAGES: StageDefinition[] = [
     shortTitle: 'Data Processing',
     title: 'STAGE 4 – Data Processing',
     description:
-      'C3 Mini digitizes LM35 Vout via 12-bit ADC1, computes baseline-referenced ΔT, and prepares I2C telemetry frames.',
+      'Microcontroller digitizes Temperature Sensor Vout via 12-bit ADC1, computes baseline-referenced ΔT, and prepares I2C telemetry frames.',
     startSec: 14.5,
     endSec: 18.5,
     reactionStatus: 'Thermal Equilibrium',
@@ -90,7 +90,7 @@ export interface SimulationSnapshot {
   heatIntensity: number; // 0..1 for subtle thermal heat map
   dropletProgress: number; // 0..1 blood drop landing & spreading
   wickProgress: number; // 0..1 capillary flow into reaction chamber
-  dataPulsePhase: number; // 0..1 signal pulse LM35 -> C3 Mini -> OLED
+  dataPulsePhase: number; // 0..1 signal pulse Temperature Sensor -> Microcontroller -> OLED
   reactionStatus: string;
   sensorStatus: string;
   history: SimulationPoint[];
@@ -103,7 +103,7 @@ const PEAK_CONCEPTUAL_DELTA_C = 1.48;
  * Evaluates a physically plausible conceptual thermal trajectory:
  * - Stage 1 (0-4s): Ambient baseline 25.0 °C while blood droplet lands and wicks.
  * - Stage 2 (4-9.5s): Conceptual exothermic heat generation rises smoothly at reaction zone.
- * - Stage 3-5 (9.5-22s): LM35 tracks reaction heat with realistic conductive thermal lag,
+ * - Stage 3-5 (9.5-22s): Temperature Sensor tracks reaction heat with realistic conductive thermal lag,
  *   reaching a gentle plateau followed by gradual natural dissipation.
  */
 export function evaluateSimulationAtTime(elapsedSec: number): Omit<SimulationSnapshot, 'history'> {
@@ -127,7 +127,7 @@ export function evaluateSimulationAtTime(elapsedSec: number): Omit<SimulationSna
     reactionDelta = PEAK_CONCEPTUAL_DELTA_C * rise * cool;
   }
 
-  // LM35 experiences ~1.4s conductive thermal lag across the strip substrate + thermal bridge
+  // Temperature Sensor experiences ~1.4s conductive thermal lag across the strip substrate + thermal bridge
   let sensorDelta = 0;
   if (t > 4.8) {
     const ts = t - 4.8;
@@ -138,7 +138,7 @@ export function evaluateSimulationAtTime(elapsedSec: number): Omit<SimulationSna
 
   const reactionTempC = BASELINE_TEMP_C + reactionDelta;
   const sensorTempC = BASELINE_TEMP_C + sensorDelta;
-  const lm35Millivolts = sensorTempC * 10.0; // LM35: 10.0 mV / °C
+  const lm35Millivolts = sensorTempC * 10.0; // Temperature Sensor: 10.0 mV / °C
 
   const heatIntensity = Math.max(0, Math.min(1, reactionDelta / (PEAK_CONCEPTUAL_DELTA_C * 0.92)));
   const dataPulsePhase = t >= 9.5 ? ((t - 9.5) * 0.85) % 1 : 0;

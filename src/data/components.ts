@@ -37,7 +37,7 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     specifications: [
       { label: 'Usage Status', value: 'Single-Use Disposable (Removable & Replaceable)' },
       { label: 'Sample Application Region', value: 'Hydrophilic micro-well at distal tip (5–10 µL)' },
-      { label: 'Enzymatic Reaction Region', value: 'Immobilized reagent chamber aligned above LM35 pad' },
+      { label: 'Enzymatic Reaction Region', value: 'Immobilized reagent chamber aligned above Temperature Sensor pad' },
       { label: 'Thermal Sensing Interface', value: 'Thin-film polymer base for low thermal resistance' },
       { label: 'Electrical Contacts', value: '3-pad ENIG gold edge array (ID / GND / Continuity)' },
     ],
@@ -48,7 +48,7 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     connections: [
       'Slides into Strip Insertion Interface mechanical guide slot',
       'Gold contact pads mate with spring-loaded Electrical Contacts',
-      'Enzymatic Reaction Region sits directly over LM35 thermal bridge',
+      'Enzymatic Reaction Region sits directly over Temperature Sensor thermal bridge',
     ],
     scientificNotes:
       'Replaceable after each test. Enzymatic heat output requires experimental calibration before correlating ΔT with blood alcohol concentration.',
@@ -86,24 +86,24 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
       'Houses the conceptual immobilized enzyme matrix where substrate oxidation releases localized thermal energy, transferred downward across the thermal sensing interface.',
     specifications: [
       { label: 'Process Model', value: 'Conceptual exothermic reaction (simulated ΔQ)' },
-      { label: 'Alignment', value: 'Co-located with internal LM35 thermal coupling pad' },
+      { label: 'Alignment', value: 'Co-located with internal Temperature Sensor thermal coupling pad' },
       { label: 'Thermal Visualization', value: 'Restrained orange/red heat map during simulation' },
       { label: 'Validation State', value: 'Unvalidated conceptual kinetics (simulation only)' },
     ],
     inputOutput: {
       input: 'Capillary fluid from Sample Application Region',
-      output: 'Localized conceptual thermal energy (ΔT) conducted to LM35 interface',
+      output: 'Localized conceptual thermal energy (ΔT) conducted to Temperature Sensor interface',
     },
     connections: [
       'Fed by Blood Sample Application Region via micro-channel',
-      'Thermally coupled through strip underside to LM35 Temperature Sensor',
+      'Thermally coupled through strip underside to Temperature Sensor Temperature Sensor',
     ],
     scientificNotes:
       'Represented as a conceptual heat-generation process until exact enzyme chemistry, enthalpy, and calibration curves are experimentally established.',
   },
   lm35: {
     id: 'lm35',
-    name: 'LM35 Temperature Sensor',
+    name: 'Temperature Sensor Temperature Sensor',
     subsystem: 'Analog Thermal Transducer',
     function:
       'Precision integrated-circuit temperature sensor that measures temperature linearly in degrees Celsius at the strip thermal coupling bridge. It measures temperature only and does not directly identify alcohol.',
@@ -119,30 +119,30 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     },
     connections: [
       'Thermal pad contacts Strip Insertion Interface thermal bridge',
-      'Vout pin routes via PCB trace to C3 Mini GPIO0 (ADC1_CH0)',
+      'Vout pin routes via PCB trace to Microcontroller GPIO0 (ADC1_CH0)',
       'VCC & GND pins connected to regulated PCB power rails',
     ],
     scientificNotes:
-      'The LM35 measures temperature only; it cannot chemically distinguish ethanol from ambient drift or non-specific thermal effects without validated calibration.',
+      'The Temperature Sensor measures temperature only; it cannot chemically distinguish ethanol from ambient drift or non-specific thermal effects without validated calibration.',
   },
   'c3-mini': {
     id: 'c3-mini',
-    name: 'C3 Mini Microcontroller (ESP32-C3)',
+    name: 'Microcontroller Microcontroller (Microcontroller)',
     subsystem: 'Embedded Signal Acquisition & Control',
     function:
-      '32-bit RISC-V microcontroller responsible for digitizing the LM35 analog voltage via its 12-bit SAR ADC, monitoring strip-presence contacts, computing baseline-referenced temperature shifts (ΔT), and driving the OLED display.',
+      '32-bit RISC-V microcontroller responsible for digitizing the Temperature Sensor analog voltage via its 12-bit SAR ADC, monitoring strip-presence contacts, computing baseline-referenced temperature shifts (ΔT), and driving the OLED display.',
     specifications: [
-      { label: 'Architecture', value: 'ESP32-C3 32-bit RISC-V Single-Core @ 160 MHz' },
-      { label: 'Sensor Input', value: 'GPIO0 (ADC1) 12-bit SAR ADC reading LM35 Vout' },
+      { label: 'Architecture', value: 'Microcontroller 32-bit RISC-V Single-Core @ 160 MHz' },
+      { label: 'Sensor Input', value: 'GPIO0 (ADC1) 12-bit SAR ADC reading Temperature Sensor Vout' },
       { label: 'OLED Output', value: 'I2C Bus (GPIO8 SDA / GPIO9 SCL @ 400 kHz)' },
       { label: 'Strip Detect', value: 'GPIO4 digital pull-up sensing strip contact closure' },
     ],
     inputOutput: {
-      input: 'LM35 analog voltage (Vout) + Strip continuity signal + Tactile button',
+      input: 'Temperature Sensor analog voltage (Vout) + Strip continuity signal + Tactile button',
       output: 'Formatted telemetry frames over I2C to OLED Display Module',
     },
     connections: [
-      'Receives LM35 Vout on GPIO0 (ADC1) via Main PCB trace',
+      'Receives Temperature Sensor Vout on GPIO0 (ADC1) via Main PCB trace',
       'Reads Electrical Contacts continuity on GPIO4',
       'Drives OLED Display via I2C header (SDA/SCL)',
       'Powered via 3.3 V LDO and USB-C interface on Main PCB',
@@ -157,16 +157,16 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     specifications: [
       { label: 'Panel Type', value: '0.96" 128×64 OLED (SSD1306 Driver IC)' },
       { label: 'Data Input', value: 'I2C serial interface (SDA, SCL, VCC, GND)' },
-      { label: 'Displayed Parameters', value: 'Simulated Temp (°C), ΔT, LM35 mV, Simulation Label' },
+      { label: 'Displayed Parameters', value: 'Simulated Temp (°C), ΔT, Temperature Sensor mV, Simulation Label' },
       { label: 'Optical Window', value: 'Flush smoked-glass bezel in Upper Shell' },
     ],
     inputOutput: {
-      input: 'I2C display commands and pixel buffer from C3 Mini controller',
+      input: 'I2C display commands and pixel buffer from Microcontroller controller',
       output: 'Visual telemetry readout (clearly distinguishing simulated values)',
     },
     connections: [
-      '4-pin I2C header (VCC, GND, SCL, SDA) connected to C3 Mini via Main PCB',
-      'Seated in dedicated cradle above C3 Mini inside Upper Housing Shell',
+      '4-pin I2C header (VCC, GND, SCL, SDA) connected to Microcontroller via Main PCB',
+      'Seated in dedicated cradle above Microcontroller inside Upper Housing Shell',
     ],
   },
   'strip-interface': {
@@ -174,10 +174,10 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     name: 'Strip Insertion Interface',
     subsystem: 'Electro-Mechanical Front Port',
     function:
-      'Precision-molded front insertion port that guides the disposable test strip into exact axial alignment over the LM35 thermal pad and locks it against the internal electrical contacts.',
+      'Precision-molded front insertion port that guides the disposable test strip into exact axial alignment over the Temperature Sensor thermal pad and locks it against the internal electrical contacts.',
     specifications: [
       { label: 'Slot Geometry', value: 'Chamfered guide channel with mechanical stop' },
-      { label: 'Thermal Window', value: 'Cutout aligning strip reaction zone to LM35 pad' },
+      { label: 'Thermal Window', value: 'Cutout aligning strip reaction zone to Temperature Sensor pad' },
       { label: 'Ingress Barrier', value: 'Recessed lip isolating internal PCB from sample tip' },
     ],
     inputOutput: {
@@ -186,7 +186,7 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     },
     connections: [
       'Mounted at front edge of Main PCB and seated in Lower Housing nose',
-      'Houses Electrical Contacts spring array and borders LM35 thermal bridge',
+      'Houses Electrical Contacts spring array and borders Temperature Sensor thermal bridge',
     ],
   },
   'electrical-contacts': {
@@ -202,12 +202,12 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     ],
     inputOutput: {
       input: 'Mechanical closure against Disposable Test Strip gold contact pads',
-      output: 'Digital strip-insertion state signal to C3 Mini GPIO4',
+      output: 'Digital strip-insertion state signal to Microcontroller GPIO4',
     },
     connections: [
       'Soldered onto front pads of Main PCB inside Strip Insertion Interface',
       'Mates directly with gold pads on Disposable Test Strip',
-      'Routes continuity line to C3 Mini GPIO4',
+      'Routes continuity line to Microcontroller GPIO4',
     ],
   },
   pcb: {
@@ -215,18 +215,18 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     name: 'Main Printed Circuit Board (PCB)',
     subsystem: 'Core Electronic Interconnect',
     function:
-      'Custom 2-layer FR-4 circuit board mechanically anchoring the C3 Mini, LM35 temperature sensor, strip contacts, OLED header, and tactile power button while routing clean analog and digital signals.',
+      'Custom 2-layer FR-4 circuit board mechanically anchoring the Microcontroller, Temperature Sensor temperature sensor, strip contacts, OLED header, and tactile power button while routing clean analog and digital signals.',
     specifications: [
       { label: 'Substrate', value: '1.6 mm FR-4, matte navy solder mask, ENIG finish' },
-      { label: 'Analog Routing', value: 'Short shielded trace from LM35 Vout to C3 Mini ADC1' },
+      { label: 'Analog Routing', value: 'Short shielded trace from Temperature Sensor Vout to Microcontroller ADC1' },
       { label: 'Power Subsystem', value: '3.3 V LDO regulator + Li-Po battery header + USB-C' },
     ],
     inputOutput: {
-      input: 'Regulated 3.3 V power + LM35 analog signal + strip-detect switch',
+      input: 'Regulated 3.3 V power + Temperature Sensor analog signal + strip-detect switch',
       output: 'Conditioned power and I2C/GPIO bus routing across all modules',
     },
     connections: [
-      'Hosts C3 Mini, LM35, Strip Insertion Interface, and Electrical Contacts',
+      'Hosts Microcontroller, Temperature Sensor, Strip Insertion Interface, and Electrical Contacts',
       'Connects upward to OLED Display Module via 4-pin header',
       'Secured onto internal bosses of Lower Housing Enclosure',
     ],
