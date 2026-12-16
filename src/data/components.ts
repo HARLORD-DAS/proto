@@ -96,14 +96,14 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     },
     connections: [
       'Fed by Blood Sample Application Region via micro-channel',
-      'Thermally coupled through strip underside to Temperature Sensor Temperature Sensor',
+      'Thermally coupled through strip underside to Temperature Sensor',
     ],
     scientificNotes:
       'Represented as a conceptual heat-generation process until exact enzyme chemistry, enthalpy, and calibration curves are experimentally established.',
   },
   lm35: {
     id: 'lm35',
-    name: 'Temperature Sensor Temperature Sensor',
+    name: 'Temperature Sensor',
     subsystem: 'Analog Thermal Transducer',
     function:
       'Precision integrated-circuit temperature sensor that measures temperature linearly in degrees Celsius at the strip thermal coupling bridge. It measures temperature only and does not directly identify alcohol.',
@@ -127,7 +127,7 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
   },
   'c3-mini': {
     id: 'c3-mini',
-    name: 'Microcontroller Microcontroller (Microcontroller)',
+    name: 'Microcontroller',
     subsystem: 'Embedded Signal Acquisition & Control',
     function:
       '32-bit RISC-V microcontroller responsible for digitizing the Temperature Sensor analog voltage via its 12-bit SAR ADC, monitoring strip-presence contacts, computing baseline-referenced temperature shifts (ΔT), and driving the OLED display.',
