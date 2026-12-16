@@ -313,7 +313,7 @@ export class DigitalTwinScene {
       pcbGroup.add(cap);
     }
 
-    // Copper/gold PCB traces: LM35 -> C3 Mini -> OLED
+    // Copper/gold PCB traces: Temperature Sensor -> Microcontroller -> OLED
     const traceMat = new THREE.MeshStandardMaterial({
       color: '#D97706',
       metalness: 0.85,
@@ -395,7 +395,7 @@ export class DigitalTwinScene {
     );
     thermalShelf.position.set(-5.32, 0.105, 0);
 
-    // Copper thermal bridge bar running from underside of reaction zone (-5.68) to LM35 (-3.72)
+    // Copper thermal bridge bar running from underside of reaction zone (-5.68) to Temperature Sensor (-3.72)
     const thermalBridge = new THREE.Mesh(
       new THREE.BoxGeometry(2.04, 0.035, 0.72),
       new THREE.MeshStandardMaterial({ color: '#C87533', metalness: 0.88, roughness: 0.22 })
@@ -441,7 +441,7 @@ export class DigitalTwinScene {
       3.5
     );
 
-    // 5. LM35 TEMPERATURE SENSOR (TO-92 Package + 3 Leads + Thermal Pad Coupling)
+    // 5. Temperature Sensor TEMPERATURE SENSOR (TO-92 Package + 3 Leads + Thermal Pad Coupling)
     const lm35Group = new THREE.Group();
     const lm35BodyMat = new THREE.MeshStandardMaterial({ color: '#18181B', roughness: 0.42 });
     const lm35Body = new THREE.Mesh(
@@ -464,7 +464,7 @@ export class DigitalTwinScene {
       lm35Group.add(lead);
     }
 
-    // Restrained sensing highlight ring around LM35 (Stage 3)
+    // Restrained sensing highlight ring around Temperature Sensor (Stage 3)
     this.lm35GlowMesh = new THREE.Mesh(
       new THREE.RingGeometry(0.24, 0.35, 32),
       new THREE.MeshBasicMaterial({
@@ -489,7 +489,7 @@ export class DigitalTwinScene {
       3.4
     );
 
-    // 6. C3 MINI MICROCONTROLLER (ESP32-C3 SuperMini Board)
+    // 6. C3 MINI MICROCONTROLLER (Microcontroller SuperMini Board)
     const c3Group = new THREE.Group();
     const c3BasePos = new THREE.Vector3(1.55, 0.21, 0);
     // Carrier PCB
@@ -508,7 +508,7 @@ export class DigitalTwinScene {
       }
     }
 
-    // ESP32-C3 QFN IC & Metal RF Shield
+    // Microcontroller QFN IC & Metal RF Shield
     const qfnIc = new THREE.Mesh(
       new THREE.BoxGeometry(0.56, 0.09, 0.56),
       new THREE.MeshStandardMaterial({ color: '#1E293B', roughness: 0.35 })
@@ -524,7 +524,7 @@ export class DigitalTwinScene {
     antenna.position.set(-0.78, 0.07, 0);
     c3Group.add(antenna);
 
-    // Mini USB-C on C3 Mini + RESET/BOOT micro buttons
+    // Mini USB-C on Microcontroller + RESET/BOOT micro buttons
     const c3Usb = new THREE.Mesh(
       new THREE.BoxGeometry(0.32, 0.13, 0.46),
       new THREE.MeshStandardMaterial({ color: '#CBD5E1', metalness: 0.88, roughness: 0.22 })
@@ -1039,15 +1039,15 @@ export class DigitalTwinScene {
       ? snap.heatIntensity * 0.36
       : 0;
 
-    // Stage 3: LM35 highlight pulse
+    // Stage 3: Temperature Sensor highlight pulse
     (this.lm35GlowMesh.material as THREE.MeshBasicMaterial).opacity =
       active && snap.stage >= 3 ? (snap.stage === 3 ? 0.72 : 0.32) : 0;
 
-    // Stage 4: C3 Mini processing highlight
+    // Stage 4: Microcontroller processing highlight
     (this.c3GlowMesh.material as THREE.MeshBasicMaterial).opacity =
       active && snap.stage === 4 ? 0.28 : 0;
 
-    // Signal flow pulses (LM35 -> C3 Mini -> OLED)
+    // Signal flow pulses (Temperature Sensor -> Microcontroller -> OLED)
     if (active && snap.stage >= 3) {
       this.pulseLm35ToC3.visible = true;
       const p1 = this.traceLm35Curve.getPointAt(snap.dataPulsePhase);
